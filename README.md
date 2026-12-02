@@ -43,30 +43,30 @@ sri-lanka-air-quality-forecast/
 ## Results (Hold-out Evaluation)
 
 <!-- results:start -->
-Evaluation on 19,975 zone-days hold-out (strict chronological split, final 30% of timeline, test period: 2025-09-23 to 2026-11-21; trained on 2023-01-01 to 2025-09-23, 47 zones covering all 339 DSDs):
+Evaluation on 20,069 zone-days hold-out (strict chronological split, final 30% of timeline, test period: 2025-09-29 to 2026-11-29; trained on 2023-01-01 to 2025-09-29, 47 zones covering all 339 DSDs):
 
 | Model | Family | RMSE | MAE | R² |
 |---|---|---|---|---|
-| RF + ANN (ridge stacking) | Hybrid RF+ANN | **6.120** | **4.298** | **0.914** |
-| RF + ANN (simple average) | Hybrid RF+ANN | 6.146 | 4.338 | 0.914 |
-| Stacking (RF+XGB+LGBM+Cat) | Stacking | 6.249 | 4.371 | 0.911 |
-| RF + ARIMA (forecast as feature) | Hybrid RF+ARIMA | 6.278 | 4.401 | 0.910 |
-| RF + LightGBM (boost RF residuals) | Hybrid RF+Boosting | 6.287 | 4.371 | 0.910 |
-| Random Forest | Bagging | 6.299 | 4.409 | 0.909 |
-| Bagging (trees) | Bagging | 6.325 | 4.442 | 0.909 |
-| RF + boosting (vote: RF+XGB+LGBM+Cat) | Hybrid RF+Boosting | 6.329 | 4.418 | 0.908 |
-| LightGBM | Boosting | 6.380 | 4.441 | 0.907 |
-| Extra Trees | Bagging | 6.423 | 4.491 | 0.906 |
-| XGBoost | Boosting | 6.474 | 4.505 | 0.904 |
-| ANN (component) | Component | 6.522 | 4.672 | 0.903 |
-| CatBoost | Boosting | 6.535 | 4.566 | 0.902 |
-| ARIMA + RF (RF on ARIMA residuals) | Hybrid RF+ARIMA | 7.156 | 4.938 | 0.883 |
-| Decision Tree | Baseline | 7.258 | 5.132 | 0.879 |
-| Ridge | Baseline | 7.422 | 5.630 | 0.874 |
-| AdaBoost | Boosting | 7.650 | 5.587 | 0.866 |
-| ARIMA alone | Time-series | 10.474 | 7.718 | 0.749 |
-| Persistence (today = tomorrow) | Baseline | 11.287 | 8.173 | 0.709 |
-| 7-day mean | Baseline | 16.851 | 12.331 | 0.351 |
+| RF + ANN (ridge stacking) | Hybrid RF+ANN | **6.172** | **4.340** | **0.914** |
+| RF + ANN (simple average) | Hybrid RF+ANN | 6.198 | 4.385 | 0.913 |
+| Stacking (RF+XGB+LGBM+Cat) | Stacking | 6.265 | 4.399 | 0.911 |
+| RF + LightGBM (boost RF residuals) | Hybrid RF+Boosting | 6.330 | 4.422 | 0.909 |
+| RF + boosting (vote: RF+XGB+LGBM+Cat) | Hybrid RF+Boosting | 6.360 | 4.467 | 0.908 |
+| RF + ARIMA (forecast as feature) | Hybrid RF+ARIMA | 6.368 | 4.462 | 0.908 |
+| Random Forest | Bagging | 6.376 | 4.469 | 0.908 |
+| Bagging (trees) | Bagging | 6.416 | 4.507 | 0.907 |
+| XGBoost | Boosting | 6.453 | 4.534 | 0.905 |
+| LightGBM | Boosting | 6.479 | 4.521 | 0.905 |
+| Extra Trees | Bagging | 6.524 | 4.562 | 0.903 |
+| CatBoost | Boosting | 6.566 | 4.621 | 0.902 |
+| ANN (component) | Component | 6.621 | 4.749 | 0.901 |
+| ARIMA + RF (RF on ARIMA residuals) | Hybrid RF+ARIMA | 7.253 | 5.022 | 0.881 |
+| Decision Tree | Baseline | 7.352 | 5.205 | 0.877 |
+| Ridge | Baseline | 7.515 | 5.695 | 0.872 |
+| AdaBoost | Boosting | 7.760 | 5.675 | 0.863 |
+| ARIMA alone | Time-series | 10.629 | 7.833 | 0.744 |
+| Persistence (today = tomorrow) | Baseline | 11.535 | 8.332 | 0.698 |
+| 7-day mean | Baseline | 17.932 | 12.946 | 0.270 |
 <!-- results:end -->
 
 **Forecasting tomorrow.** The dataset holds complete days only, so its latest day is
