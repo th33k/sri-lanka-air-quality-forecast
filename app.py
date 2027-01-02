@@ -1,4 +1,4 @@
-"""Sri Lanka Air Quality forecasting dashboard. Run: streamlit run app.py"""
+"""Sri Lanka Air Quality forecasting dashboard. Run: uv run streamlit run app.py"""
 from pathlib import Path
 
 import streamlit as st
@@ -26,7 +26,7 @@ st.markdown(f"<style>{(Path(__file__).parent / 'dashboard' / 'style.css').read_t
 def main():
     # Verify dataset presence
     if not (DATA_DIR / "zone_daily.csv.gz").exists():
-        st.error("Dataset not found. Run `python -m src.prepare_data` first.")
+        st.error("Dataset not found. Run `uv run python -m src.prepare_data` first.")
         st.stop()
 
     # Load cached datasets and model artifacts
@@ -36,7 +36,7 @@ def main():
     M, P, IMP, meta, best_name = get_results()
 
     if M is None or P is None:
-        st.error("Model benchmark results not found. Run `python -m src.train` first.")
+        st.error("Model benchmark results not found. Run `uv run python -m src.train` first.")
         st.stop()
 
     dsds = get_dsds()

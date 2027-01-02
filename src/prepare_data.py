@@ -13,9 +13,9 @@ The dataset is stored as one CSV per year. Source: the given folder (or CSV),
 else a sibling clone of dataset-sri-lanka-air-quality, else GitHub (public repo).
 
 Usage:
-    python -m src.prepare_data                 # default source (see above)
-    python -m src.prepare_data path/to/folder  # folder of yearly CSVs
-    python -m src.prepare_data --rezone        # also rebuild zones
+    uv run python -m src.prepare_data                 # default source (see above)
+    uv run python -m src.prepare_data path/to/folder  # folder of yearly CSVs
+    uv run python -m src.prepare_data --rezone        # also rebuild zones
 """
 from datetime import date
 from pathlib import Path

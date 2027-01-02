@@ -32,22 +32,21 @@ jobs:
           path: dataset  # public repo, no token needed
           sparse-checkout: data/processed
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: '3.12'
-          cache: 'pip'
 
       - name: Install system and Python dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y libgomp1
-          pip install -r requirements.txt
+          uv sync --locked
 
       - name: Rebuild zones from the latest data
-        run: python -m src.prepare_data dataset/data/processed --rezone
+        run: uv run --locked python -m src.prepare_data dataset/data/processed --rezone
 
       - name: Retrain all models
-        run: python -m src.train
+        run: uv run --locked python -m src.train
 
       - name: Commit and push the new model and results
         run: |
