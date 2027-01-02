@@ -118,3 +118,18 @@ uv run jupyter nbconvert --execute --to notebook --inplace notebooks/air_quality
 Compatible with **Streamlit Community Cloud**:
 * Main entry point: `app.py`
 * System packages: `packages.txt` (`libgomp1` for LightGBM)
+
+## Citation
+
+If you use the data, please also cite the [dataset](https://github.com/th33k/dataset-sri-lanka-air-quality). GitHub's **Cite this repository** button uses [CITATION.cff](CITATION.cff).
+
+```bibtex
+@software{udara_sri_lanka_air_quality_forecast,
+  author    = {Udara, Theekshana},
+  title     = {{Sri Lanka Air Quality: Ensemble Forecasting Framework}},
+  year      = {2026},
+  version   = {0.1.0},
+  publisher = {GitHub},
+  url       = {https://github.com/th33k/sri-lanka-air-quality-forecast}
+}
+```
